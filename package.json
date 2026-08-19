@@ -7,10 +7,25 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
     "serve:ssr:chamados-ti-angular": "node dist/chamados-ti-angular/server/server.mjs"
   },
   "private": true,
   "packageManager": "npm@11.17.0",
+  "prettier": {
+    "printWidth": 100,
+    "singleQuote": true,
+    "endOfLine": "auto",
+    "overrides": [
+      {
+        "files": "*.html",
+        "options": {
+          "parser": "angular"
+        }
+      }
+    ]
+  },
   "dependencies": {
     "@angular/common": "^21.2.0",
     "@angular/compiler": "^21.2.0",
