@@ -1,0 +1,47 @@
+<header class="toolbar">
+  <span class="toolbar__mark" aria-hidden="true">TI</span>
+  <h1 class="toolbar__title">{{ titulo }}</h1>
+</header>
+
+<main class="conteudo">
+  <section class="card card--resumo">
+    <div class="acoes">
+      <button class="btn btn--filled" (click)="adicionarChamado()">Novo chamado</button>
+
+      <button class="btn btn--tonal" [disabled]="totalChamados() === 0" (click)="encerrarChamado()">
+        Encerrar chamado
+      </button>
+
+      <button class="btn btn--text" [disabled]="totalChamados() === 0" (click)="resetarChamados()">
+        Resetar chamados
+      </button>
+    </div>
+  </section>
+
+  <section class="secao">
+    <h2 class="titulo-secao">Chamados: {{ chamados().length }}</h2>
+
+    <div class="lista">
+      @for (chamado of chamados(); track chamado.id) {
+        <article class="card card--chamado">
+          <header class="chamado__cabecalho">
+            <span class="chamado__id">#{{ chamado.id }}</span>
+            <span class="chip" [attr.data-prioridade]="chamado.prioridade">
+              {{ chamado.prioridade }}
+            </span>
+          </header>
+
+          <h3 class="chamado__titulo">{{ chamado.titulo }}</h3>
+
+          <p class="chamado__setor">Setor: {{ chamado.setor }}</p>
+
+          <footer>
+            <span class="chip" [attr.data-status]="chamado.status">{{ chamado.status }}</span>
+          </footer>
+        </article>
+      } @empty {
+        <p class="vazio">Não há nenhum chamado.</p>
+      }
+    </div>
+  </section>
+</main>
