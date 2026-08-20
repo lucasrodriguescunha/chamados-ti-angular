@@ -1,1 +1,97 @@
-/* You can add global styles to this file, and also import other style files */
+/* Tokens de design inspirados no Material Design 3 (paleta padrão do Angular Material). */
+
+:root {
+  color-scheme: light dark;
+
+  /* Cores principais */
+  --mat-primary: #6750a4;
+  --mat-on-primary: #ffffff;
+  --mat-primary-container: #eaddff;
+  --mat-on-primary-container: #21005d;
+  --mat-secondary-container: #e8def8;
+  --mat-on-secondary-container: #1d192b;
+  --mat-tertiary-container: #ffd8e4;
+  --mat-on-tertiary-container: #31111d;
+
+  /* Cores de estado */
+  --mat-error-container: #f9dedc;
+  --mat-on-error-container: #410e0b;
+  --mat-warn-container: #ffddb0;
+  --mat-on-warn-container: #2b1700;
+  --mat-success-container: #d3f2dd;
+  --mat-on-success-container: #0b2e17;
+
+  /* Superfícies */
+  --mat-background: #fef7ff;
+  --mat-surface: #fffbfe;
+  --mat-surface-container: #f3edf7;
+  --mat-surface-container-high: #ece6f0;
+  --mat-on-surface: #1d1b20;
+  --mat-on-surface-variant: #49454f;
+  --mat-outline: #79747e;
+  --mat-outline-variant: #cac4d0;
+
+  /* Elevação */
+  --mat-elevation-1: 0 1px 2px rgb(0 0 0 / 30%), 0 1px 3px 1px rgb(0 0 0 / 15%);
+  --mat-elevation-2: 0 1px 2px rgb(0 0 0 / 30%), 0 2px 6px 2px rgb(0 0 0 / 15%);
+  --mat-elevation-3: 0 1px 3px rgb(0 0 0 / 30%), 0 4px 8px 3px rgb(0 0 0 / 15%);
+
+  /* Formas */
+  --mat-shape-sm: 8px;
+  --mat-shape-md: 12px;
+  --mat-shape-lg: 16px;
+  --mat-shape-full: 9999px;
+
+  /* Tipografia */
+  --mat-font: Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --mat-primary: #d0bcff;
+    --mat-on-primary: #381e72;
+    --mat-primary-container: #4f378b;
+    --mat-on-primary-container: #eaddff;
+    --mat-secondary-container: #4a4458;
+    --mat-on-secondary-container: #e8def8;
+    --mat-tertiary-container: #633b48;
+    --mat-on-tertiary-container: #ffd8e4;
+
+    --mat-error-container: #8c1d18;
+    --mat-on-error-container: #f9dedc;
+    --mat-warn-container: #5c3d00;
+    --mat-on-warn-container: #ffddb0;
+    --mat-success-container: #1f4a2e;
+    --mat-on-success-container: #b7f0c6;
+
+    --mat-background: #141218;
+    --mat-surface: #1d1b20;
+    --mat-surface-container: #211f26;
+    --mat-surface-container-high: #2b2930;
+    --mat-on-surface: #e6e0e9;
+    --mat-on-surface-variant: #cac4d0;
+    --mat-outline: #938f99;
+    --mat-outline-variant: #49454f;
+  }
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  background-color: var(--mat-background);
+  color: var(--mat-on-surface);
+  font-family: var(--mat-font);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
