@@ -1,0 +1,320 @@
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+/* ---------- Top app bar ---------- */
+
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 64px;
+  padding: 0 24px;
+  background-color: var(--mat-surface-container);
+  box-shadow: var(--mat-elevation-2);
+}
+
+.toolbar__mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--mat-shape-full);
+  background-color: var(--mat-primary);
+  color: var(--mat-on-primary);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+.toolbar__title {
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 28px;
+}
+
+/* ---------- Layout ---------- */
+
+.conteudo {
+  display: grid;
+  gap: 24px;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+.secao {
+  display: grid;
+  gap: 16px;
+}
+
+/* ---------- Cards ---------- */
+
+.card {
+  padding: 20px;
+  border-radius: var(--mat-shape-md);
+  background-color: var(--mat-surface);
+  box-shadow: var(--mat-elevation-1);
+}
+
+.card--resumo {
+  display: grid;
+  gap: 20px;
+  background-color: var(--mat-surface-container-high);
+  box-shadow: none;
+}
+
+/* ---------- Tipografia ---------- */
+
+.titulo-secao {
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 28px;
+}
+
+/* ---------- Botões ---------- */
+
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0 24px;
+  border: none;
+  border-radius: var(--mat-shape-full);
+  overflow: hidden;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  letter-spacing: 0.1px;
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+/* Camada de estado do Material (hover / focus / pressed) */
+.btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: currentColor;
+  opacity: 0;
+  transition: opacity 150ms ease;
+}
+
+.btn:hover:not(:disabled)::after {
+  opacity: 0.08;
+}
+
+.btn:focus-visible:not(:disabled)::after {
+  opacity: 0.1;
+}
+
+.btn:active:not(:disabled)::after {
+  opacity: 0.12;
+}
+
+.btn:focus-visible {
+  outline: 3px solid var(--mat-primary);
+  outline-offset: 2px;
+}
+
+.btn:disabled {
+  cursor: not-allowed;
+  background-color: color-mix(in srgb, var(--mat-on-surface) 12%, transparent);
+  color: color-mix(in srgb, var(--mat-on-surface) 38%, transparent);
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.btn--filled {
+  background-color: var(--mat-primary);
+  color: var(--mat-on-primary);
+}
+
+.btn--filled:hover:not(:disabled) {
+  box-shadow: var(--mat-elevation-1);
+}
+
+.btn--tonal {
+  background-color: var(--mat-secondary-container);
+  color: var(--mat-on-secondary-container);
+}
+
+.btn--outlined {
+  background-color: transparent;
+  color: var(--mat-primary);
+  border: 1px solid var(--mat-outline);
+}
+
+.btn--text {
+  padding: 0 12px;
+  background-color: transparent;
+  color: var(--mat-primary);
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* ---------- Lista de chamados ---------- */
+
+.lista {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+}
+
+.card--chamado {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  transition:
+    box-shadow 150ms ease,
+    transform 150ms ease;
+}
+
+.card--chamado:hover {
+  box-shadow: var(--mat-elevation-3);
+  transform: translateY(-2px);
+}
+
+.chamado__cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.chamado__id {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  color: var(--mat-on-surface-variant);
+}
+
+.chamado__titulo {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  letter-spacing: 0.15px;
+}
+
+.chamado__setor {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--mat-on-surface-variant);
+}
+
+/* ---------- Chips ---------- */
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--mat-outline-variant);
+  border-radius: var(--mat-shape-sm);
+  background-color: transparent;
+  color: var(--mat-on-surface-variant);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.1px;
+  white-space: nowrap;
+}
+
+.chip::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: var(--mat-shape-full);
+  background-color: currentColor;
+}
+
+.chip[data-prioridade='Alta'] {
+  border-color: transparent;
+  background-color: var(--mat-error-container);
+  color: var(--mat-on-error-container);
+}
+
+.chip[data-prioridade='Média'] {
+  border-color: transparent;
+  background-color: var(--mat-warn-container);
+  color: var(--mat-on-warn-container);
+}
+
+.chip[data-prioridade='Baixa'] {
+  border-color: transparent;
+  background-color: var(--mat-secondary-container);
+  color: var(--mat-on-secondary-container);
+}
+
+.chip[data-status='Aberto'] {
+  border-color: transparent;
+  background-color: var(--mat-primary-container);
+  color: var(--mat-on-primary-container);
+}
+
+.chip[data-status='Em atendimento'] {
+  border-color: transparent;
+  background-color: var(--mat-tertiary-container);
+  color: var(--mat-on-tertiary-container);
+}
+
+.chip[data-status='Finalizado'] {
+  border-color: transparent;
+  background-color: var(--mat-success-container);
+  color: var(--mat-on-success-container);
+}
+
+/* ---------- Estado vazio ---------- */
+
+.vazio {
+  grid-column: 1 / -1;
+  padding: 48px 24px;
+  border: 1px dashed var(--mat-outline-variant);
+  border-radius: var(--mat-shape-md);
+  text-align: center;
+  color: var(--mat-on-surface-variant);
+}
+
+/* ---------- Responsivo ---------- */
+
+@media (max-width: 599px) {
+  .toolbar {
+    padding: 0 16px;
+  }
+
+  .toolbar__title {
+    font-size: 18px;
+  }
+
+  .acoes .btn {
+    flex: 1 1 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .btn::after,
+  .card--chamado {
+    transition: none;
+  }
+
+  .card--chamado:hover {
+    transform: none;
+  }
+}
