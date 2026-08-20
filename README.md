@@ -1,59 +1,109 @@
-# ChamadosTiAngular
+# Sistema de Chamados de TI — Angular
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.19.
+Aplicação web para abertura e acompanhamento de chamados de suporte técnico, feita em **Angular 21**, com componentes standalone e estado reativo baseado em **signals**.
 
-## Development server
+Projeto de estudo focado na API de sinais (`signal`, `computed`, `effect`), no control flow do template (`@for` / `@empty`) e na tipagem do domínio com `interface` e union types.
 
-To start a local development server, run:
+> Versão em Angular do [chamados-ti](https://github.com/lucasrodriguescunha/chamados-ti), que resolve o mesmo problema em TypeScript puro e manipulação direta do DOM.
 
-```bash
-ng serve
-```
+## Pré-requisitos
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+- **Node.js 20.19+, 22.12+ ou 24+** (o npm já vem junto) — instalador em <https://nodejs.org>
 
-## Code scaffolding
+Versões anteriores não são aceitas pelo Angular 21, que declara essa faixa em `engines`.
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Como rodar
 
 ```bash
-ng generate component component-name
+git clone https://github.com/lucasrodriguescunha/chamados-ti-angular.git
+cd chamados-ti-angular
+npm install
+npm start
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+O `npm start` sobe o servidor de desenvolvimento do Angular CLI. Acesse <http://localhost:4200>. A página recarrega sozinha a cada arquivo salvo.
 
-```bash
-ng generate --help
+> **O `npm run build` não gera um site estático.** Este projeto usa renderização no servidor
+> (`"outputMode": "server"` no `angular.json`), então o build produz duas pastas dentro de
+> `dist/chamados-ti-angular/`:
+>
+> ```
+> browser/   # arquivos enviados ao navegador
+> server/    # server.mjs, o Express que renderiza o HTML
+> ```
+>
+> Abrir `browser/index.html` direto no navegador entrega uma página sem conteúdo. Para ver o
+> build rodando, use `npm run serve:ssr:chamados-ti-angular`, que sobe o Express em
+> <http://localhost:4000>.
+
+## Scripts
+
+| Comando                                 | O que faz                                           |
+| --------------------------------------- | --------------------------------------------------- |
+| `npm start`                             | Sobe o servidor de desenvolvimento (porta 4200)     |
+| `npm run build`                         | Compila para `dist/` (browser + servidor SSR)       |
+| `npm run watch`                         | Recompila a cada alteração, em modo desenvolvimento |
+| `npm test`                              | Roda os testes unitários com Vitest                 |
+| `npm run serve:ssr:chamados-ti-angular` | Serve o build com SSR (porta 4000)                  |
+| `npm run format`                        | Formata o código com Prettier                       |
+| `npm run format:check`                  | Verifica a formatação sem alterar arquivos          |
+
+## Estrutura do projeto
+
+```
+chamados-ti-angular/
+├── dist/                        # Saída do build (não editar)
+├── public/                      # Arquivos servidos como estão (favicon)
+├── src/
+│   ├── app/
+│   │   ├── models/chamado.ts    # Interface Chamado
+│   │   ├── types/               # Prioridade, Status, Setor
+│   │   ├── app.ts               # Componente raiz: signals e ações
+│   │   ├── app.html             # Template: toolbar, ações e lista
+│   │   ├── app.css              # Estilos do componente
+│   │   ├── app.routes.ts        # Rotas do navegador
+│   │   ├── app.config.ts        # Providers (router, hydration)
+│   │   ├── app.routes.server.ts # Rotas do servidor
+│   │   └── app.config.server.ts # Providers do servidor
+│   ├── styles.css               # Tokens Material Design 3 e reset
+│   ├── index.html               # Documento base
+│   ├── main.ts                  # Bootstrap no navegador
+│   ├── main.server.ts           # Bootstrap no servidor
+│   └── server.ts                # Express usado pelo SSR
+├── angular.json                 # Configuração do workspace e do build
+└── tsconfig.json                # Configuração do compilador
 ```
 
-## Building
+## Como o estado funciona
 
-To build the project run:
+A lista de chamados vive em um `signal` dentro do componente raiz, e o total é um `computed`
+derivado dela — nunca sai de sincronia nem fica negativo:
 
-```bash
-ng build
+```ts
+public readonly chamados = signal<Chamado[]>([]);
+public readonly totalChamados = computed<number>(() => this.chamados().length);
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+As ações trocam a lista por uma nova versão (`update` / `set`) em vez de alterá-la no lugar, e o
+template reage sozinho via `@for` com `track chamado.id`.
 
-## Running unit tests
+## Status e próximos passos
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+- [x] Modelagem dos tipos (`Prioridade`, `Status`, `Setor`)
+- [x] Interface `Chamado`
+- [x] Lista de chamados em um `signal`
+- [x] Total derivado com `computed`
+- [x] Renderização da lista com `@for` / `@empty`
+- [x] Ações de adicionar, encerrar e resetar chamados
+- [x] Estilos com tokens Material Design 3 e tema claro/escuro
+- [x] Renderização no servidor (SSR) com hydration
+- [ ] Formulário de abertura de chamado com Reactive Forms
+- [ ] Encerrar chamado mudando o `status`, hoje remove o último da lista
+- [ ] Filtro por status e busca por ID ou título
+- [ ] Persistência dos chamados
+- [ ] Atualizar o `app.spec.ts` gerado pelo CLI, que ainda espera o título padrão
+- [ ] Testes cobrindo as ações do componente
 
-```bash
-ng test
-```
+## Autor
 
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Lucas Rodrigues Cunha — <https://github.com/lucasrodriguescunha>
